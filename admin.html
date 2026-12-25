@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin — Saad Bouferra</title>
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <header><a class="brand" href="/"><b>SB</b> Saad Bouferra</a><span class="badge">ADMIN WORKSPACE</span><a class="back" href="/">↗ View site</a></header>
+  <main>
+    <section id="login" hidden>
+      <p class="eyebrow">PRIVATE WORKSPACE</p><h1>Sign in</h1>
+      <form id="login-form"><label>Admin access token<input id="token" type="password" required autocomplete="current-password"></label><button class="primary">Sign in</button></form>
+    </section>
+    <section id="workspace" hidden>
+      <div class="intro"><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Workspace<span>.</span></h1><p>Manage your portfolio and writeup archive.</p></div>
+      <div class="layout">
+        <aside>
+          <div class="tabs"><button data-kind="writeups" class="active">Writeups</button><button data-kind="projects">Portfolio</button><button data-kind="settings">Profile</button></div>
+          <button id="new" class="primary">+ New writeup</button>
+          <div id="list"></div>
+        </aside>
+        <div class="editor">
+          <form id="settings-form" hidden>
+            <h2>Profile settings</h2>
+            <label>Display name<input id="site-name" required maxlength="100"></label>
+            <label>Hero description<textarea id="tagline" rows="3" maxlength="300"></textarea></label>
+            <label>About text<textarea id="bio" rows="4" maxlength="2000"></textarea></label>
+            <div class="two">
+              <label>Accent color<select id="accent"><option value="lime">Lime</option><option value="cyan">Cyan</option><option value="violet">Violet</option></select></label>
+              <label>Background motion<select id="motion"><option value="on">Animated</option><option value="off">Still</option></select></label>
+            </div>
+            <div id="social-settings"></div>
+            <button class="primary" type="submit">Save profile</button>
+          </form>
+          <div id="editor-empty"><h2>Select an entry</h2><p>Choose an item or create a new one.</p></div>
+          <form id="editor-form" hidden>
+            <div class="editor-head"><h2 id="editor-title">Edit entry</h2><span class="badge" id="entry-kind"></span></div>
+            <label>Title<input id="title" required maxlength="160"></label>
+            <div class="two">
+              <label id="category-label">Category<input id="category" maxlength="60" placeholder="e.g. Web"></label>
+              <label id="date-label">Date<input id="date" type="date"></label>
+              <label id="type-label" hidden>Project label<input id="type" maxlength="60" placeholder="e.g. PROJECT"></label>
+            </div>
+            <label>Summary<textarea id="summary" rows="3" maxlength="1000" required></textarea></label>
+            <div class="block-heading"><h3>Article content</h3><span>Arrange blocks in reading order</span></div>
+            <div id="blocks"></div>
+            <div id="add-block" class="add-block"></div>
+            <p class="hint">Insert text, headings, code or images between any blocks. Use ↑ and ↓ to rearrange them.</p>
+            <div class="form-actions"><button class="primary" type="submit">Save changes</button><button id="delete" type="button">Delete</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="/blocks.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
