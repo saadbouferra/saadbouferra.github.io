@@ -3,6 +3,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const { execFileSync } = require("node:child_process");
 
 const root = __dirname;
 const host = process.env.HOST || "127.0.0.1";
@@ -26,6 +27,13 @@ function writeJson(file, data) {
   const temp = file + ".tmp";
   fs.writeFileSync(temp,JSON.stringify(data,null,2)+"\n",{mode:0o600});
   fs.renameSync(temp,file);
+}
+function publishLocalContent() {
+  execFileSync("git",["add","content.json","content.js","media"],{cwd:root,stdio:"ignore"});
+  try { execFileSync("git",["diff","--cached","--quiet"],{cwd:root,stdio:"ignore"}); return; }
+  catch {}
+  execFileSync("git",["-c","user.name=Saad Bouferra","-c","user.email=saadbouferra@users.noreply.github.com","commit","-m","Update portfolio content"],{cwd:root,stdio:"ignore"});
+  execFileSync("git",["push","origin","main"],{cwd:root,stdio:"ignore",timeout:60000});
 }
 let content = readJson(contentFile,readJson(path.join(root,"content.json"),{projects:[],writeups:[]}));
 let stats = readJson(statsFile,{});
@@ -156,6 +164,10 @@ const server=http.createServer(async (req,res)=>{
         writeJson(contentFile,incoming);
         if(local) fs.writeFileSync(path.join(root,"content.js"),script(incoming),"utf8");
         content=incoming;
+        if(local) {
+          try { publishLocalContent(); }
+          catch { return json(res,503,{error:"Saved locally, but publishing to GitHub failed. Check that GitHub credentials are available, then save again."}); }
+        }
         return json(res,200,{ok:true});
       }
     }
@@ -215,6 +227,8 @@ const server=http.createServer(async (req,res)=>{
       "/intro.js":["intro.js","text/javascript; charset=utf-8"],
       "/styles.css":["styles.css","text/css; charset=utf-8"],
       "/app.js":["app.js","text/javascript; charset=utf-8"],
+        "/pointer.js":["pointer.js","text/javascript; charset=utf-8"],
+        "/scroll-motion.js":["scroll-motion.js","text/javascript; charset=utf-8"],
       "/admin.js":["admin-local.js","text/javascript; charset=utf-8"],
       "/blocks.js":["blocks.js","text/javascript; charset=utf-8"],
       "/admin.css":["admin-local.css","text/css; charset=utf-8"]
@@ -228,4 +242,8 @@ const server=http.createServer(async (req,res)=>{
   }
 });
 server.listen(port,host,()=>console.log("Saad Bouferra site at http://"+host+":"+port+"  |  Admin /admin"));
+
+
+
+
 

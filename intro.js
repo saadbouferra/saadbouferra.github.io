@@ -7,7 +7,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const mark=document.createElement("span");mark.textContent="SB";intro.append(mark);
       document.body.append(intro);
       intro.addEventListener("animationend",()=>intro.remove(),{once:true});
-      setTimeout(()=>intro.remove(),1300);
+      setTimeout(()=>intro.remove(),2100);
     }
   } catch {}
 }
