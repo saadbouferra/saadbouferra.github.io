@@ -132,7 +132,7 @@ const server=http.createServer(async (req,res)=>{
     if(route==="/api/runtime" && req.method==="GET") return json(res,200,{server:true,admin:authenticated(req)});
     if(route==="/admin" && req.method==="GET") {
       if(local && !authenticated(req)) session(res);
-      return file(res,"admin.html","text/html; charset=utf-8");
+      return file(res,"admin-local.html","text/html; charset=utf-8");
     }
     if(route==="/api/login" && req.method==="POST") {
       const address=ip(req);
@@ -215,9 +215,9 @@ const server=http.createServer(async (req,res)=>{
       "/intro.js":["intro.js","text/javascript; charset=utf-8"],
       "/styles.css":["styles.css","text/css; charset=utf-8"],
       "/app.js":["app.js","text/javascript; charset=utf-8"],
-      "/admin.js":["admin.js","text/javascript; charset=utf-8"],
+      "/admin.js":["admin-local.js","text/javascript; charset=utf-8"],
       "/blocks.js":["blocks.js","text/javascript; charset=utf-8"],
-      "/admin.css":["admin.css","text/css; charset=utf-8"]
+      "/admin.css":["admin-local.css","text/css; charset=utf-8"]
     };
     if(req.method==="GET" && files[route]) return file(res,...files[route]);
     return json(res,404,{error:"Not found"});
@@ -228,3 +228,4 @@ const server=http.createServer(async (req,res)=>{
   }
 });
 server.listen(port,host,()=>console.log("Saad Bouferra site at http://"+host+":"+port+"  |  Admin /admin"));
+

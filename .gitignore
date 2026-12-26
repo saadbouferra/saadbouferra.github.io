@@ -2,3 +2,9 @@
 node_modules/
 .env
 README.local.md
+
+admin-local.html
+admin-local.css
+admin-local.js
+admin.css
+admin.js
