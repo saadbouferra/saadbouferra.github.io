@@ -19,19 +19,7 @@ const projects = [
     ]
   }
 ];
-const writeups = [
-  {
-    "title": "zbiba",
-    "summary": "zbibi",
-    "blocks": [
-      "zbibu",
-      "![Image](media/87043bf9898bf8df6143a2a5d020ba31.png)"
-    ],
-    "id": "zbiba",
-    "category": "zbibo",
-    "date": "2026-12-26"
-  }
-];
+const writeups = [];
 const siteSettings = {
   "name": "Saad Bouferra",
   "tagline": "Cybersecurity portfolio, CTF writeups, and a journal of projects and discoveries.",
