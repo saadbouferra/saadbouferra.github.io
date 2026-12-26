@@ -21,38 +21,6 @@
   ],
   "writeups": [
     {
-      "title": "Web writeup template",
-      "category": "Web",
-      "date": "2026-12-23",
-      "summary": "A starter entry for your first published writeup.",
-      "blocks": [
-        "## Overview",
-        "Add the challenge description and your own notes here.",
-        "## Takeaways",
-        "Summarize what you learned in your own words."
-      ]
-    },
-    {
-      "title": "Competition recap",
-      "category": "Recap",
-      "date": "2026-12-20",
-      "summary": "A template for a competition recap and personal reflections.",
-      "blocks": [
-        "## Event notes",
-        "Replace this sample with your own recap."
-      ]
-    },
-    {
-      "title": "Misc writeup template",
-      "category": "Misc",
-      "date": "2026-12-17",
-      "summary": "A place for observations and lessons learned.",
-      "blocks": [
-        "## Notes",
-        "Add your own observations here."
-      ]
-    },
-    {
       "title": "zbiba",
       "summary": "zbibi",
       "blocks": [
