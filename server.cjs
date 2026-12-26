@@ -222,6 +222,7 @@ const server=http.createServer(async (req,res)=>{
       "/":["index.html","text/html; charset=utf-8"],
       "/index.html":["index.html","text/html; charset=utf-8"],
       "/writeup.html":["writeup.html","text/html; charset=utf-8"],
+      "/saad-mark.jpg":["saad-mark.jpg","image/jpeg"],
       "/article.js":["article.js","text/javascript; charset=utf-8"],
       "/manage.js":["manage.js","text/javascript; charset=utf-8"],
       "/intro.js":["intro.js","text/javascript; charset=utf-8"],
@@ -242,6 +243,7 @@ const server=http.createServer(async (req,res)=>{
   }
 });
 server.listen(port,host,()=>console.log("Saad Bouferra site at http://"+host+":"+port+"  |  Admin /admin"));
+
 
 
 
